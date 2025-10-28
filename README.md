@@ -1,3 +1,5 @@
+**Language**: [English](README_EN.md) | **中文**
+
 # Escape from Duckov 模组开发模板
 
 ## 模板简介
@@ -151,19 +153,21 @@ ModAssembly/bin/Release/netstandard2.1/
 
 ```csharp
 using HarmonyLib;
-using TemplateMod;
 
-[HarmonyPatch(typeof(TargetClass), "TargetMethod")]
-class TargetClassPatch
+namespace TemplateMod
 {
-    static void Prefix()
+    [HarmonyPatch(typeof(TargetClass), "TargetMethod")]
+    class TargetClassPatch
     {
-        ModLogger.Log("Before original method");
-    }
+        static void Prefix()
+        {
+            ModLogger.Log("Before original method");
+        }
 
-    static void Postfix()
-    {
-        ModLogger.Log("After original method");
+        static void Postfix()
+        {
+            ModLogger.Log("After original method");
+        }
     }
 }
 ```
